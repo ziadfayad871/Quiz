@@ -1,4 +1,3 @@
-
 import 'package:flutter/material.dart' show Colors, CircleAvatar, Theme;
 import 'package:flutter/widgets.dart';
 
@@ -8,11 +7,11 @@ class StatCard extends StatelessWidget {
   final String title;
 
   const StatCard({
-    Key? key,
+    super.key,
     required this.icon,
     required this.value,
     required this.title,
-  }) : super(key: key);
+  });
 
   @override
   Widget build(BuildContext context) {
@@ -43,10 +42,7 @@ class StatCard extends StatelessWidget {
             style: TextStyle(fontSize: 20, fontWeight: FontWeight.bold),
           ),
           SizedBox(height: 4),
-          Text(
-            title,
-            style: TextStyle(color: Colors.grey, fontSize: 14),
-          ),
+          Text(title, style: TextStyle(color: Colors.grey, fontSize: 14)),
         ],
       ),
     );
