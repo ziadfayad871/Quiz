@@ -1,10 +1,6 @@
 import 'package:flutter/material.dart';
 
 class StatCard extends StatelessWidget {
-  final IconData icon;
-  final String value;
-  final String title;
-
   const StatCard({
     super.key,
     required this.icon,
@@ -12,36 +8,42 @@ class StatCard extends StatelessWidget {
     required this.title,
   });
 
+  final IconData icon;
+  final String value;
+  final String title;
+
   @override
   Widget build(BuildContext context) {
     return Container(
+      padding: const EdgeInsets.all(12),
       decoration: BoxDecoration(
         color: Colors.white,
-        borderRadius: BorderRadius.circular(10),
-        boxShadow: [
-          BoxShadow(
-            color: Colors.grey.withValues(alpha: 0.2),
-            spreadRadius: 2,
-            blurRadius: 5,
-            offset: Offset(0, 3), // changes position of shadow
-          ),
+        borderRadius: BorderRadius.circular(16),
+        boxShadow: const [
+          BoxShadow(color: Colors.black12, blurRadius: 8, offset: Offset(0, 4)),
         ],
       ),
-      padding: EdgeInsets.all(16),
       child: Column(
         mainAxisAlignment: MainAxisAlignment.center,
         children: [
           CircleAvatar(
+            radius: 18,
             backgroundColor: Theme.of(context).colorScheme.primary,
-            child: Icon(icon, color: Colors.white),
+            child: Icon(icon, color: Colors.white, size: 20),
           ),
-          SizedBox(height: 8),
+          const SizedBox(height: 8),
           Text(
             value,
-            style: TextStyle(fontSize: 20, fontWeight: FontWeight.bold),
+            style: const TextStyle(fontSize: 18, fontWeight: FontWeight.bold),
           ),
-          SizedBox(height: 4),
-          Text(title, style: TextStyle(color: Colors.grey, fontSize: 14)),
+          const SizedBox(height: 2),
+          Text(
+            title,
+            textAlign: TextAlign.center,
+            maxLines: 1,
+            overflow: TextOverflow.ellipsis,
+            style: const TextStyle(color: Colors.grey, fontSize: 12),
+          ),
         ],
       ),
     );

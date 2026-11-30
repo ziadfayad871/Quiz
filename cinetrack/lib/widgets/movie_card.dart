@@ -1,28 +1,33 @@
 import 'package:cinetrack/models/movie.dart';
+import 'package:cinetrack/utils/movie_helpers.dart';
 import 'package:flutter/material.dart';
 
 class MovieCard extends StatelessWidget {
-    const MovieCard({super.key, required this.movie});
+  const MovieCard({super.key, required this.movie, this.watched = false});
 
   final Movie movie;
-  final bool watched = false;
-
+  final bool watched;
 
   @override
   Widget build(BuildContext context) {
     return Container(
+      padding: const EdgeInsets.all(12),
       decoration: BoxDecoration(
-        color: watched ? Colors.grey[300] : Colors.white,
+        color: watched ? Colors.grey[200] : Colors.white,
+        borderRadius: BorderRadius.circular(16),
+        boxShadow: const [
+          BoxShadow(color: Colors.black12, blurRadius: 8, offset: Offset(0, 4)),
+        ],
       ),
-      padding: EdgeInsets.all(8.0),
       child: Row(
+        crossAxisAlignment: CrossAxisAlignment.start,
         children: [
           Container(
-            width: 100,
-            height: 150,
+            width: 90,
+            height: 130,
             decoration: BoxDecoration(
-              borderRadius: BorderRadius.circular(10),
-              gradient: LinearGradient(
+              borderRadius: BorderRadius.circular(12),
+              gradient: const LinearGradient(
                 colors: [Colors.deepPurple, Colors.purpleAccent],
                 begin: Alignment.topLeft,
                 end: Alignment.bottomRight,
@@ -30,58 +35,74 @@ class MovieCard extends StatelessWidget {
             ),
             child: Center(
               child: Text(
-                movie.title[0], 
-                style: TextStyle(
+                movie.title[0],
+                style: const TextStyle(
                   color: Colors.white,
-                  fontSize: 40,
+                  fontSize: 36,
                   fontWeight: FontWeight.bold,
                 ),
               ),
             ),
           ),
-
-          SizedBox(width: 16),
+          const SizedBox(width: 14),
           Expanded(
             child: Column(
               crossAxisAlignment: CrossAxisAlignment.start,
               children: [
                 Text(
                   movie.title,
-                  style: TextStyle(
-                    fontSize: 18,
+                  maxLines: 1,
+                  overflow: TextOverflow.ellipsis,
+                  style: const TextStyle(
+                    fontSize: 17,
                     fontWeight: FontWeight.bold,
                   ),
                 ),
-                SizedBox(height: 4),
+                const SizedBox(height: 4),
                 Text(
-                  '${movie.year} · ${movie.genre}',
-                  style: TextStyle(color: Colors.grey[600]),
+                  '${movie.year} · ${genreLabel(movie.genre)}',
+                  style: TextStyle(color: Colors.grey[600], fontSize: 13),
                 ),
-                SizedBox(height: 4),
+                const SizedBox(height: 6),
                 Row(
                   children: [
-                    Icon(Icons.star, color: Colors.amber, size: 16),
-                    SizedBox(width: 4),
-                    Text('${movie.rating}'),
+                    const Icon(Icons.star, color: Colors.amber, size: 16),
+                    const SizedBox(width: 4),
+                    Text(
+                      movie.rating.toStringAsFixed(1),
+                      style: const TextStyle(fontSize: 13),
+                    ),
                   ],
                 ),
-                SizedBox(height: 8),
+                const SizedBox(height: 8),
                 Text(
                   movie.description,
                   maxLines: 2,
                   overflow: TextOverflow.ellipsis,
-                  style: TextStyle(color: Colors.grey[800]),
+                  style: TextStyle(
+                    color: Colors.grey[800],
+                    fontSize: 13,
+                    height: 1.3,
+                  ),
                 ),
-                SizedBox(height: 8),
-                ElevatedButton(
-                  onPressed: () {
-                    // Mark watched functionality (not implemented)
-                  },
-                  child: Text('Mark watched'),
+                const SizedBox(height: 10),
+                ElevatedButton.icon(
+                  onPressed: () {},
+                  icon: const Icon(Icons.check, size: 16),
+                  label: const Text('Mark watched'),
+                  style: ElevatedButton.styleFrom(
+                    padding: const EdgeInsets.symmetric(
+                      horizontal: 12,
+                      vertical: 8,
+                    ),
+                    minimumSize: Size.zero,
+                    tapTargetSize: MaterialTapTargetSize.shrinkWrap,
+                    textStyle: const TextStyle(fontSize: 12),
+                  ),
                 ),
               ],
             ),
-          )
+          ),
         ],
       ),
     );
