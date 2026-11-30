@@ -2,10 +2,11 @@ import 'package:cinetrack/models/movie.dart';
 import 'package:flutter/material.dart';
 
 class MovieCard extends StatelessWidget {
+    const MovieCard({super.key, required this.movie});
+
   final Movie movie;
   final bool watched = false;
 
-  const MovieCard({Key? key, required this.movie}) : super(key: key);
 
   @override
   Widget build(BuildContext context) {
