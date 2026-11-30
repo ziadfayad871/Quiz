@@ -20,19 +20,23 @@ class CineTrackApp extends StatelessWidget {
         colorScheme: ColorScheme.fromSeed(seedColor: Colors.deepPurple),
       ),
       home: Scaffold(body: Center(
-        child: Column(
+        child:Column(
           mainAxisAlignment: MainAxisAlignment.center,
           children: [
             HomeHeader(),
             SizedBox(height: 20),
             Text('Welcome to CineTrack!'),
-            StatCard(icon: Icons.movie, value: '15', title: 'Watched Movies'),
-            MovieCard(movie: movie),
+             StatCard(icon: Icons.movie, value: '15', title: 'Watched Movies',),
+             MovieCard(movie: movie),
           ],
+         
+
         ),
-      )),
+      
+        )),
     );
   }
 }
 
-
+       
+ 
