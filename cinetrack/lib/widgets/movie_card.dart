@@ -1,6 +1,6 @@
 import 'package:cinetrack/models/movie.dart';
 import 'package:cinetrack/utils/movie_helpers.dart';
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 
 class MovieCard extends StatelessWidget {
   const MovieCard({super.key, required this.movie, this.watched = false});

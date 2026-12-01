@@ -4,7 +4,7 @@ import 'package:cinetrack/widgets/home_header.dart';
 import 'package:cinetrack/widgets/movie_card.dart';
 import 'package:cinetrack/widgets/section_title.dart';
 import 'package:cinetrack/widgets/stat_card.dart';
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 
 class HomeScreen extends StatelessWidget {
   const HomeScreen({super.key});
