@@ -86,7 +86,7 @@ class _HomeScreenState extends State<HomeScreen> {
                   children: [
                     SectionTitle(
                       title: 'All Movies',
-                      trailing: '$totalMovies movies',
+                      trailing: 'Showing ${filteredMovies.length} of $totalMovies',
                     ),
                     const SizedBox(height: 8),
                     Row(
@@ -125,7 +125,7 @@ class _HomeScreenState extends State<HomeScreen> {
                 ),
               ),
               const SizedBox(height: 8),
-              ..._buildGenreSections(),
+              ..._buildGenreSections(filteredMovies),
               const SizedBox(height: 24),
             ],
           ),
@@ -134,24 +134,13 @@ class _HomeScreenState extends State<HomeScreen> {
     );
   }
 
-  List<Widget> _buildGenreSections() {
+  List<Widget> _buildGenreSections(List<Movie> movies) {
     final sections = <Widget>[];
 
     for (final genre in Genre.values) {
-      final moviesOfGenre = moviesByGenre(dummyMovies, genre);
-      final filteredMoviesOfGenre = moviesOfGenre.where((movie) {
-        switch (currentFilter) {
-          case MovieFilter.watched:
-            return watchedMovies.contains(movie.id);
-          case MovieFilter.unwatched:
-            return !watchedMovies.contains(movie.id);
-          case MovieFilter.all:
-          default:
-            return true;
-        }
-      }).toList();
+      final moviesOfGenre = moviesByGenre(movies, genre);
 
-      if (filteredMoviesOfGenre.isEmpty) {
+      if (moviesOfGenre.isEmpty) {
         continue;
       }
 
