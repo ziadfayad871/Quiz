@@ -14,14 +14,7 @@ class HomeScreen extends StatelessWidget {
   Widget build(BuildContext context) {
     final totalMovies = dummyMovies.length;
     final average = averageRating(dummyMovies);
-    final genres = Genre.values;
-    for (final genre in genres) {
-      final moviesOfGenre = moviesByGenre(dummyMovies, genre);
-      if (moviesOfGenre.isNotEmpty) {
-        final movieCardSection;
-        (genre, moviesOfGenre);
-      }
-    }
+
     return Scaffold(
       backgroundColor: const Color(0xFFF5F5F7),
       body: SafeArea(
@@ -70,25 +63,49 @@ class HomeScreen extends StatelessWidget {
                 ),
               ),
               const SizedBox(height: 8),
-              Padding(
-                padding: const EdgeInsets.symmetric(horizontal: 16),
-                child: Column(
-                  children: [
-                    for (final movie in dummyMovies)
-                      MovieCard(
-                        movie: movie,
-                        onTap: () {
-                          // Handle movie card tap
-                        },
-                      ),
-                  ],
-                ),
-              ),
+              ..._buildGenreSections(),
               const SizedBox(height: 24),
             ],
           ),
         ),
       ),
     );
+  }
+
+  List<Widget> _buildGenreSections() {
+    final sections = <Widget>[];
+
+    for (final genre in Genre.values) {
+      final moviesOfGenre = moviesByGenre(dummyMovies, genre);
+
+      if (moviesOfGenre.isEmpty) {
+        continue;
+      }
+
+      sections.add(
+        Padding(
+          padding: const EdgeInsets.symmetric(horizontal: 16),
+          child: Column(
+            crossAxisAlignment: CrossAxisAlignment.start,
+            children: [
+              SectionTitle(
+                title: genreLabel(genre),
+                trailing: '${moviesOfGenre.length} movies',
+              ),
+              const SizedBox(height: 8),
+              ...moviesOfGenre.map(
+                (movie) => Padding(
+                  padding: const EdgeInsets.only(bottom: 12),
+                  child: MovieCard(movie: movie),
+                ),
+              ),
+              const SizedBox(height: 12),
+            ],
+          ),
+        ),
+      );
+    }
+
+    return sections;
   }
 }
