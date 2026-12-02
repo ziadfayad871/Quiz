@@ -19,7 +19,7 @@ List<Movie> moviesByGenre(List<Movie> movies, Genre genre) {
   return movies.where((movie) => movie.genre == genre).toList();
 }
 
-
+enum MovieFilter { all, watched, unwatched }
 
 Map<Genre, int> countByGenre(List<Movie> movies) {
   final counts = <Genre, int>{};

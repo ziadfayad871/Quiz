@@ -7,14 +7,38 @@ import 'package:cinetrack/widgets/section_title.dart';
 import 'package:cinetrack/widgets/stat_card.dart';
 import 'package:material_ui/material_ui.dart';
 
-class HomeScreen extends StatelessWidget {
+class HomeScreen extends StatefulWidget {
   const HomeScreen({super.key});
+
+  @override
+  State<HomeScreen> createState() => _HomeScreenState();
+}
+
+class _HomeScreenState extends State<HomeScreen> {
+  List<int> watchedMovies = [];
+  var currentFilter = MovieFilter.all;
+
+  @override
+  void initState() {
+    super.initState();
+    watchedMovies = [dummyMovies[0].id, dummyMovies[1].id];
+  }
 
   @override
   Widget build(BuildContext context) {
     final totalMovies = dummyMovies.length;
     final average = averageRating(dummyMovies);
-
+    final filteredMovies = dummyMovies.where((movie) {
+      switch (currentFilter) {
+        case MovieFilter.watched:
+          return watchedMovies.contains(movie.id);
+        case MovieFilter.unwatched:
+          return !watchedMovies.contains(movie.id);
+        case MovieFilter.all:
+        default:
+          return true;
+      }
+    }).toList();
     return Scaffold(
       backgroundColor: const Color(0xFFF5F5F7),
       body: SafeArea(
@@ -57,9 +81,47 @@ class HomeScreen extends StatelessWidget {
               const SizedBox(height: 24),
               Padding(
                 padding: const EdgeInsets.symmetric(horizontal: 16),
-                child: SectionTitle(
-                  title: 'All Movies',
-                  trailing: '$totalMovies movies',
+                child: Column(
+                  crossAxisAlignment: CrossAxisAlignment.start,
+                  children: [
+                    SectionTitle(
+                      title: 'All Movies',
+                      trailing: '$totalMovies movies',
+                    ),
+                    const SizedBox(height: 8),
+                    Row(
+                      mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                      children: [
+                        FilterChip(
+                          label: const Text('All'),
+                          selected: currentFilter == MovieFilter.all,
+                          onSelected: (selected) {
+                            setState(() {
+                              currentFilter = MovieFilter.all;
+                            });
+                          },
+                        ),
+                        FilterChip(
+                          label: const Text('Watched'),
+                          selected: currentFilter == MovieFilter.watched,
+                          onSelected: (selected) {
+                            setState(() {
+                              currentFilter = MovieFilter.watched;
+                            });
+                          },
+                        ),
+                        FilterChip(
+                          label: const Text('Unwatched'),
+                          selected: currentFilter == MovieFilter.unwatched,
+                          onSelected: (selected) {
+                            setState(() {
+                              currentFilter = MovieFilter.unwatched;
+                            });
+                          },
+                        ),
+                      ],
+                    ),
+                  ],
                 ),
               ),
               const SizedBox(height: 8),
@@ -77,8 +139,19 @@ class HomeScreen extends StatelessWidget {
 
     for (final genre in Genre.values) {
       final moviesOfGenre = moviesByGenre(dummyMovies, genre);
+      final filteredMoviesOfGenre = moviesOfGenre.where((movie) {
+        switch (currentFilter) {
+          case MovieFilter.watched:
+            return watchedMovies.contains(movie.id);
+          case MovieFilter.unwatched:
+            return !watchedMovies.contains(movie.id);
+          case MovieFilter.all:
+          default:
+            return true;
+        }
+      }).toList();
 
-      if (moviesOfGenre.isEmpty) {
+      if (filteredMoviesOfGenre.isEmpty) {
         continue;
       }
 
