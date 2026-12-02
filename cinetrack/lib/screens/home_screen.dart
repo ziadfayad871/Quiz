@@ -159,7 +159,19 @@ class _HomeScreenState extends State<HomeScreen> {
               ...moviesOfGenre.map(
                 (movie) => Padding(
                   padding: const EdgeInsets.only(bottom: 12),
-                  child: MovieCard(movie: movie),
+                  child: MovieCard(
+                    movie: movie,
+                    watched: watchedMovies.contains(movie.id) ? true : false,
+                    onToggleWatched: () {
+                      setState(() {
+                        if (watchedMovies.contains(movie.id)) {
+                          watchedMovies.remove(movie.id);
+                        } else {
+                          watchedMovies.add(movie.id);
+                        }
+                      });
+                    },
+                  ),
                 ),
               ),
               const SizedBox(height: 12),

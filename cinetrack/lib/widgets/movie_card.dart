@@ -3,11 +3,16 @@ import 'package:cinetrack/utils/movie_helpers.dart';
 import 'package:material_ui/material_ui.dart';
 
 class MovieCard extends StatelessWidget {
-  const MovieCard({super.key, required this.movie, this.watched = false});
+  const MovieCard({
+    super.key,
+    required this.movie,
+    this.watched = false,
+    required this.onToggleWatched,
+  });
 
   final Movie movie;
   final bool watched;
-
+  final VoidCallback onToggleWatched;
   @override
   Widget build(BuildContext context) {
     return Container(
@@ -87,9 +92,13 @@ class MovieCard extends StatelessWidget {
                 ),
                 const SizedBox(height: 10),
                 ElevatedButton.icon(
-                  onPressed: () {},
+                  onPressed: () {
+                    onToggleWatched();
+                  },
                   icon: const Icon(Icons.check, size: 16),
-                  label: const Text('Mark watched'),
+                  label: Text(
+                    watched ? 'Mark as Unwatched' : 'Mark as Watched',
+                  ),
                   style: ElevatedButton.styleFrom(
                     padding: const EdgeInsets.symmetric(
                       horizontal: 12,
