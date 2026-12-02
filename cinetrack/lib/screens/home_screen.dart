@@ -1,4 +1,5 @@
 import 'package:cinetrack/data/dummy_movies.dart';
+import 'package:cinetrack/models/movie.dart';
 import 'package:cinetrack/utils/movie_helpers.dart';
 import 'package:cinetrack/widgets/home_header.dart';
 import 'package:cinetrack/widgets/movie_card.dart';
@@ -13,7 +14,14 @@ class HomeScreen extends StatelessWidget {
   Widget build(BuildContext context) {
     final totalMovies = dummyMovies.length;
     final average = averageRating(dummyMovies);
-
+    final genres = Genre.values;
+    for (final genre in genres) {
+      final moviesOfGenre = moviesByGenre(dummyMovies, genre);
+      if (moviesOfGenre.isNotEmpty) {
+        final movieCardSection;
+        (genre, moviesOfGenre);
+      }
+    }
     return Scaffold(
       backgroundColor: const Color(0xFFF5F5F7),
       body: SafeArea(
@@ -64,7 +72,17 @@ class HomeScreen extends StatelessWidget {
               const SizedBox(height: 8),
               Padding(
                 padding: const EdgeInsets.symmetric(horizontal: 16),
-                child: MovieCard(movie: dummyMovies.first),
+                child: Column(
+                  children: [
+                    for (final movie in dummyMovies)
+                      MovieCard(
+                        movie: movie,
+                        onTap: () {
+                          // Handle movie card tap
+                        },
+                      ),
+                  ],
+                ),
               ),
               const SizedBox(height: 24),
             ],

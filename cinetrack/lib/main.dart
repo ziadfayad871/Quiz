@@ -14,6 +14,7 @@ class CineTrackApp extends StatelessWidget {
       title: 'CineTrack',
       theme: ThemeData(
         colorScheme: ColorScheme.fromSeed(seedColor: Colors.deepPurple),
+        textTheme: const TextTheme(bodyMedium: TextStyle(fontFamily: 'Roboto')),
       ),
       home: const HomeScreen(),
     );

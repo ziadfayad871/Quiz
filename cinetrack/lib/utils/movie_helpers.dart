@@ -19,6 +19,8 @@ List<Movie> moviesByGenre(List<Movie> movies, Genre genre) {
   return movies.where((movie) => movie.genre == genre).toList();
 }
 
+
+
 Map<Genre, int> countByGenre(List<Movie> movies) {
   final counts = <Genre, int>{};
   for (final genre in Genre.values) {
