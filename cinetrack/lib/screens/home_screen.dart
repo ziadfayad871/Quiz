@@ -86,7 +86,8 @@ class _HomeScreenState extends State<HomeScreen> {
                   children: [
                     SectionTitle(
                       title: 'All Movies',
-                      trailing: 'Showing ${filteredMovies.length} of $totalMovies',
+                      trailing:
+                          'Showing ${filteredMovies.length} of $totalMovies',
                     ),
                     const SizedBox(height: 8),
                     Row(
